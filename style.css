@@ -8,7 +8,7 @@ body {
 header {
     background: red;
     color: #fff;
-    padding: 20px 0 10px 0;
+    padding: 15px 0;
     text-align: center;
     box-shadow: 0 2px 8px rgba(0,0,0,0.07);
 }
@@ -23,7 +23,8 @@ nav {
     margin-top: 10px;
     display: flex;
     justify-content: center;
-    gap: 30px;
+    flex-wrap: wrap;
+    gap: 10px;
 }
 
 nav a {
@@ -39,6 +40,7 @@ nav a {
 nav a:hover {
     background: #fff;
     color: black;
+    text-decoration: underline;
 }
 
 main {
@@ -218,4 +220,45 @@ footer {
 img{
     max-width: 100%;
     height: auto;
+    border-radius: 10px;
+}
+
+.card{
+    background-color: white;
+    border-radius: 15px;
+    padding: 20px;
+    margin: 15px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0, 1);
+    text-align: center;
+}
+
+.card img{
+    width: 100%;
+    border-radius: 10px;
+}
+
+.card h2{
+    color: red;
+    font-size: 1.5rem;
+    margin: 10px 0;
+}
+
+.card p{
+    font-size: 1rem;
+    color: #333;
+}
+
+@media(max-width: 600px){
+    h1{
+        font-size: 1.8rem;
+    }
+
+    .card{
+        padding: 10px;
+        margin: 10px;
+    }
+
+    nav{
+        flex-direction: column;
+    }
 }
