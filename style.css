@@ -262,3 +262,24 @@ img{
         flex-direction: column;
     }
 }
+
+#noticias {
+  max-width: 900px;
+  margin: 30px auto;
+  text-align: center;
+}
+
+.noticia {
+  background: #fff;
+  margin: 10px;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.noticia img {
+  width: 100%;
+  max-height: 300px;
+  object-fit: cover;
+  border-radius: 10px;
+}

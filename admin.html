@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel do Administrador - LINHA DIRETA</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header>
+    <h1>Painel do Administrador</h1>
+  </header>
+
+  <main>
+    <form id="newsForm">
+      <h2>Adicionar Nova Notícia</h2>
+      <label>Título:</label>
+      <input type="text" id="titulo" required>
+
+      <label>Descrição:</label>
+      <textarea id="descricao" rows="4" required></textarea>
+
+      <label>Imagem (URL):</label>
+      <input type="text" id="imagem" placeholder="img/exemplo.jpg">
+
+      <button type="submit">Salvar Notícia</button>
+    </form>
+
+    <section id="listaNoticias">
+      <h2>Notícias Cadastradas</h2>
+      <ul></ul>
+    </section>
+  </main>
+
+  <script src="admin.js"></script>
+  <section id="noticias">
+  <h2>Últimas Notícias</h2>
+  <div id="listaNoticias"></div>
+</section>
+
+<script>
+const container = document.getElementById('listaNoticias');
+const noticias = JSON.parse(localStorage.getItem('noticias')) || [];
+
+if (noticias.length === 0) {
+  container.innerHTML = "<p>Nenhuma notícia cadastrada ainda.</p>";
+} else {
+  container.innerHTML = noticias.map(n => `
+    <article class="noticia">
+      <img src="${n.imagem}" alt="${n.titulo}">
+      <h3>${n.titulo}</h3>
+      <p>${n.descricao}</p>
+    </article>
+  `).join('');
+}
+</script>
+
+</body>
+</html>
