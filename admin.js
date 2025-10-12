@@ -74,3 +74,21 @@ salvarDestaques.addEventListener('click', () => {
   localStorage.setItem('destaques', JSON.stringify(novosDestaques));
   alert('Destaques salvos com sucesso!');
 });
+// Excluir todos os destaques
+const excluirDestaques = document.getElementById('excluirDestaques');
+
+excluirDestaques.addEventListener('click', () => {
+  if (confirm("Tem certeza que deseja excluir todos os destaques?")) {
+    localStorage.removeItem('destaques');
+
+    // Limpa os campos da tela
+    camposDestaques.forEach(c => {
+      document.getElementById(c[0]).value = '';
+      document.getElementById(c[1]).value = '';
+      document.getElementById(c[2]).value = '';
+    });
+
+    alert("Todos os destaques foram excluídos!");
+  }
+});
+

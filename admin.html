@@ -3,76 +3,68 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Painel do Administrador - LINHA DIRETA</title>
+  <title>Painel do Administrador - Linha Direta</title>
   <link rel="stylesheet" href="admin.css">
 </head>
 <body>
   <header>
-    <h1>Painel do Administrador</h1>
+    <h1>📊 Painel do Administrador</h1>
+    <nav>
+      <a href="linhadireta.html">← Voltar ao site</a>
+    </nav>
   </header>
 
   <main>
-    <form id="newsForm">
-      <h2>Adicionar Nova Notícia</h2>
+    <section class="card">
+      <h2>📰 Adicionar Notícia</h2>
+      <form id="newsForm">
+        <label>Título</label>
+        <input type="text" id="titulo" required placeholder="Digite o título da notícia">
 
-      <label for="titulo">Título:</label>
-      <input type="text" id="titulo" required>
+        <label>Descrição</label>
+        <textarea id="descricao" rows="3" required placeholder="Resumo da notícia"></textarea>
 
-      <label for="descricao">Descrição:</label>
-      <textarea id="descricao" rows="4" required></textarea>
+        <label>Imagem (URL)</label>
+        <input type="text" id="imagem" placeholder="Ex: img/noticia.jpg">
 
-      <label for="imagem">Imagem (URL):</label>
-      <input type="text" id="imagem" placeholder="img/SPFC.webp">
+        <button id="adicionarNoticia" type="submit">Adicionar Notícia</button>
+      </form>
+    </section>
 
-      <button type="submit">Salvar Notícia</button>
-    </form>
-    <section id="destaquesAdmin">
-  <h2>Editar Notícias Principais</h2>
+    <section class="card" id="destaquesAdmin">
+      <h2>⭐ Editar Notícias Principais</h2>
 
-  <div class="destaque-item">
-    <h3>Destaque 1</h3>
-    <label>Título:</label>
-    <input type="text" id="destaque1Titulo" placeholder="Título da notícia 1">
+      <div class="destaque-item">
+        <h3>Destaque 1</h3>
+        <input type="text" id="destaque1Titulo" placeholder="Título">
+        <textarea id="destaque1Descricao" rows="2" placeholder="Descrição"></textarea>
+        <input type="text" id="destaque1Imagem" placeholder="URL da imagem">
+      </div>
 
-    <label>Descrição:</label>
-    <textarea id="destaque1Descricao" rows="2"></textarea>
+      <div class="destaque-item">
+        <h3>Destaque 2</h3>
+        <input type="text" id="destaque2Titulo" placeholder="Título">
+        <textarea id="destaque2Descricao" rows="2" placeholder="Descrição"></textarea>
+        <input type="text" id="destaque2Imagem" placeholder="URL da imagem">
+      </div>
 
-    <label>Imagem (URL):</label>
-    <input type="text" id="destaque1Imagem" placeholder="img/SPFC.webp">
-  </div>
+      <div class="destaque-item">
+        <h3>Destaque 3</h3>
+        <input type="text" id="destaque3Titulo" placeholder="Título">
+        <textarea id="destaque3Descricao" rows="2" placeholder="Descrição"></textarea>
+        <input type="text" id="destaque3Imagem" placeholder="URL da imagem">
+      </div>
 
-  <div class="destaque-item">
-    <h3>Destaque 2</h3>
-    <label>Título:</label>
-    <input type="text" id="destaque2Titulo" placeholder="Título da notícia 2">
-
-    <label>Descrição:</label>
-    <textarea id="destaque2Descricao" rows="2"></textarea>
-
-    <label>Imagem (URL):</label>
-    <input type="text" id="destaque2Imagem" placeholder="img/neymar.jpg">
-  </div>
-
-  <div class="destaque-item">
-    <h3>Destaque 3</h3>
-    <label>Título:</label>
-    <input type="text" id="destaque3Titulo" placeholder="Título da notícia 3">
-
-    <label>Descrição:</label>
-    <textarea id="destaque3Descricao" rows="2"></textarea>
-
-    <label>Imagem (URL):</label>
-    <input type="text" id="destaque3Imagem" placeholder="img/futebol.jpg">
-  </div>
-
-  <button id="salvarDestaques">Salvar Destaques</button>
-</section>
-
-    <section id="listaNoticias">
-      <h2>Notícias Cadastradas</h2>
-      <ul></ul>
+      <div class="buttons">
+        <button id="salvarDestaques">💾 Salvar Destaques</button>
+        <button id="excluirDestaques" class="danger">🗑️ Excluir Todos os Destaques</button>
+      </div>
     </section>
   </main>
+
+  <footer>
+    <p>&copy; 2025 LINHA DIRETA - Painel do Administrador</p>
+  </footer>
 
   <script src="admin.js"></script>
 </body>
