@@ -7,18 +7,18 @@ body {
 
 header {
   background: #222;
-  color: #fff;
-  padding: 15px;
+  color: white;
   text-align: center;
+  padding: 15px;
 }
 
 main {
-  max-width: 700px;
+  max-width: 600px;
   margin: 30px auto;
-  background: #fff;
+  background: white;
   padding: 20px;
   border-radius: 10px;
-  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
 }
 
 form {
@@ -29,20 +29,20 @@ form {
 
 input, textarea, button {
   font-size: 1rem;
-  padding: 10px;
+  padding: 8px;
   border: 1px solid #ccc;
   border-radius: 8px;
 }
 
 button {
-  background: #0066ff;
+  background: #007bff;
   color: white;
   border: none;
   cursor: pointer;
 }
 
 button:hover {
-  background: #004ccc;
+  background: #0056b3;
 }
 
 #listaNoticias ul {
@@ -55,4 +55,31 @@ button:hover {
   padding: 10px;
   border-radius: 6px;
   margin-bottom: 8px;
+}
+#destaquesAdmin {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 2px solid #ddd;
+}
+
+.destaque-item {
+  background: #f9f9f9;
+  border: 1px solid #ddd;
+  padding: 10px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+#salvarDestaques {
+  background: #28a745;
+  color: white;
+  font-size: 16px;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#salvarDestaques:hover {
+  background: #218838;
 }

@@ -21,16 +21,27 @@
         </nav>
     </header>
     <main>
-        <section class="destaque">
-            <a href="destaque.html">
-            <article>
-                <img src="img/crespo.webp" alt="São Paulo FC">
-                </a>
-                <h2>DESTAQUE: Crespo planeja usar base do São Paulo como alternativa diante dos desfalques</h2>
-                <p>Com elenco desfalcado, Crespo aposta na integração de jovens do sub-20 e vê chance de renovação no São Paulo</p>
-            </article>
-            
-        </section>
+       <section class="destaque" id="destaquesSite">
+    <!-- Destaques serão carregados automaticamente -->
+</section>
+
+<script>
+const destaques = JSON.parse(localStorage.getItem('destaques')) || [];
+const containerDestaques = document.getElementById('destaquesSite');
+
+if (destaques.length === 0) {
+  containerDestaques.innerHTML = "<p>Nenhum destaque cadastrado ainda.</p>";
+} else {
+  containerDestaques.innerHTML = destaques.map(d => `
+    <article>
+      <img src="${d.imagem}" alt="${d.titulo}">
+      <h2>${d.titulo}</h2>
+      <p>${d.descricao}</p>
+    </article>
+  `).join('');
+}
+</script>
+
         <section class="noticias">
             <a href="noticia1.html" class="card-link">
                 <article>
@@ -218,6 +229,28 @@
             });
             </script>
         </section>
+        <section id="noticias">
+  <h2>Últimas Notícias</h2>
+  <div id="listaNoticias"></div>
+</section>
+
+<script>
+const container = document.getElementById('listaNoticias');
+const noticias = JSON.parse(localStorage.getItem('noticias')) || [];
+
+if (noticias.length === 0) {
+  container.innerHTML = "<p>Nenhuma notícia cadastrada ainda.</p>";
+} else {
+  container.innerHTML = noticias.map(n => `
+    <article class="noticia">
+      <img src="${n.imagem}" alt="${n.titulo}">
+      <h3>${n.titulo}</h3>
+      <p>${n.descricao}</p>
+    </article>
+  `).join('');
+}
+</script>
+
     </main>
     <footer>
         <p>&copy; 2025 LINHA DIRETA</p>
